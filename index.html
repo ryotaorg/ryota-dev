@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RYOTA.DEV — разработка сайтов</title>
+<meta name="description" content="Портфолио RYOTA.DEV. Соберите сайт в калькуляторе и сразу узнайте стоимость.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M10 24V8h7a5 5 0 0 1 0 10h-7m7 0 5 6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav">
+  <a class="logo" href="#main">RYOTA.DEV</a>
+  <nav aria-label="Основная навигация">
+    <a href="#main">Стоимость</a>
+    <a href="#works">Работы</a>
+    <a href="#process">Процесс</a>
+  </nav>
+  <button class="btn btn-ghost btn-small" type="button" data-order>Заказать</button>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Сколько стоит ваш будущий сайт?</h1>
+
+      <div class="price-box">
+        <div class="price" data-price aria-hidden="true"></div>
+        <p class="sr-only" data-price-live aria-live="polite"></p>
+        <div class="price-meta">
+          <label class="currency">
+            <span class="sr-only">Валюта</span>
+            <select data-currency></select>
+          </label>
+          <span class="approx" data-approx></span>
+        </div>
+      </div>
+
+      <fieldset class="types" data-types="hero">
+        <legend>Выберите тип сайта</legend>
+      </fieldset>
+
+      <div class="hero-actions">
+        <button class="btn btn-solid" type="button" data-open-calc aria-expanded="false" aria-controls="calc">Рассчитать мой сайт</button>
+      </div>
+      <p class="rate" data-rate></p>
+    </div>
+
+    <div class="stage" data-model></div>
+  </section>
+
+  <section class="calc" id="calc" aria-labelledby="calc-title" inert>
+    <div class="calc-clip">
+      <div class="calc-inner">
+        <div class="calc-options">
+          <h2 id="calc-title" tabindex="-1">Соберите свой сайт</h2>
+          <fieldset class="rows" data-types="calc"><legend>Тип сайта</legend></fieldset>
+          <fieldset class="rows" data-features><legend>Дополнительные возможности</legend></fieldset>
+        </div>
+        <aside class="summary" aria-label="Ваш расчёт">
+          <div class="stage stage-small" data-model></div>
+          <div class="price" data-price aria-hidden="true"></div>
+          <div class="price-meta">
+            <label class="currency">
+              <span class="sr-only">Валюта</span>
+              <select data-currency></select>
+            </label>
+            <span class="approx" data-approx></span>
+          </div>
+          <button class="btn btn-solid btn-wide" type="button" data-order>Заказать за эту стоимость</button>
+          <p class="rate" data-rate></p>
+          <ul class="bill" data-bill></ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="works" id="works" aria-labelledby="works-title">
+    <div class="section-head">
+      <h2 id="works-title">Работы</h2>
+      <p>Концепт-проекты для трёх форматов сайта. Любой можно взять за основу и сразу посчитать.</p>
+    </div>
+
+    <article class="work work-wide">
+      <div class="art">
+        <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Концепт лендинга чайного дома: луна над слоистыми горами">
+          <defs>
+            <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c3b36"/><stop offset="1" stop-color="#e2a05b"/></linearGradient>
+            <linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#23665a"/><stop offset="1" stop-color="#b98a55"/></linearGradient>
+            <linearGradient id="t3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12463f"/><stop offset="1" stop-color="#3c6a56"/></linearGradient>
+          </defs>
+          <rect width="1200" height="600" fill="url(#t1)"/>
+          <circle cx="850" cy="225" r="118" fill="#ffe3b3"/>
+          <path d="M0 440 160 370 290 410 450 340 620 420 760 320 930 400 1080 300 1200 370V600H0Z" fill="url(#t2)"/>
+          <path d="M0 480 190 400 380 470 560 385 740 490 910 410 1200 500V600H0Z" fill="url(#t3)"/>
+          <path d="M0 545 260 480 520 540 800 485 1200 560V600H0Z" fill="#072a27"/>
+          <g font-family="Onest, sans-serif" fill="#fff4df">
+            <text x="80" y="82" font-size="22" font-weight="600">Тихий лист</text>
+            <text x="80" y="200" font-size="74" font-weight="500" letter-spacing="-2">Чай, который</text>
+            <text x="80" y="278" font-size="74" font-weight="500" letter-spacing="-2">не торопит</text>
+          </g>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div><h3>Тихий лист</h3><p>Лендинг чайного дома. Один экран, одно действие, спокойный ритм.</p></div>
+        <button class="btn btn-ghost" type="button" data-use="landing" data-use-features="animations">Собрать похожий</button>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="art">
+        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Концепт магазина керамики: три вазы на полке">
+          <defs>
+            <linearGradient id="v1"><stop stop-color="#7d2f1c"/><stop offset=".45" stop-color="#e2714a"/><stop offset="1" stop-color="#8b361f"/></linearGradient>
+            <linearGradient id="v2"><stop stop-color="#c8b9a2"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#b7a68d"/></linearGradient>
+            <linearGradient id="v3"><stop stop-color="#1d3047"/><stop offset=".4" stop-color="#5d83ad"/><stop offset="1" stop-color="#1b2c42"/></linearGradient>
+          </defs>
+          <rect width="700" height="560" fill="#d9a58b"/>
+          <rect y="430" width="700" height="130" fill="#b97c62"/>
+          <path d="M150 190h60c0 50 52 70 52 140 0 60-32 100-52 100h-60c-20 0-52-40-52-100 0-70 52-90 52-140Z" fill="url(#v1)"/>
+          <path d="M325 130h50c-6 90 38 110 38 200 0 62-20 100-38 100h-50c-18 0-38-38-38-100 0-90 44-110 38-200Z" fill="url(#v2)"/>
+          <path d="M482 268h100c4 26 46 46 46 92 0 44-34 70-54 70h-84c-20 0-54-26-54-70 0-46 42-66 46-92Z" fill="url(#v3)"/>
+          <g font-family="Onest, sans-serif" fill="#3a1a10">
+            <text x="44" y="64" font-size="26" font-weight="600">Глина 12</text>
+            <text x="656" y="64" font-size="20" text-anchor="end">Корзина</text>
+          </g>
+          <g font-family="Onest, sans-serif" fill="#fff3ea" font-size="20" text-anchor="middle"><text x="180" y="486">Терра</text><text x="350" y="486">Молоко</text><text x="532" y="486">Индиго</text></g>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div><h3>Глина 12</h3><p>Магазин керамики. Товар крупно, интерфейс в стороне.</p></div>
+        <button class="btn btn-ghost" type="button" data-use="store" data-use-features="mobile">Собрать похожий</button>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="art">
+        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Концепт сайта архитектурного бюро: здание из бетонных объёмов">
+          <rect width="700" height="560" fill="#3f6fd8"/>
+          <path d="M0 470H700V560H0Z" fill="#23408a"/>
+          <path d="M120 470V250l170-50v270Z" fill="#f2efe8"/><path d="M290 200l90 40v230h-90Z" fill="#a9a59b"/>
+          <path d="M330 470V120l180-50v400Z" fill="#fffdf8"/><path d="M510 70l95 45v355h-95Z" fill="#b8b3a7"/>
+          <g fill="#23408a"><path d="M150 285l110-32v34l-110 30ZM150 345l110-28v34l-110 26ZM150 405l110-22v34l-110 20Z"/><path d="M362 152l116-33v44l-116 32ZM362 230l116-30v44l-116 29ZM362 308l116-26v44l-116 25ZM362 386l116-21v44l-116 20Z"/></g>
+          <g font-family="Onest, sans-serif" fill="#fff"><text x="44" y="64" font-size="26" font-weight="600">Объём</text><text x="44" y="112" font-size="20">Архитектурное бюро</text></g>
+        </svg>
+      </div>
+      <div class="work-info">
+        <div><h3>Объём</h3><p>Сайт архитектурного бюро. Проекты, команда и заявка на встречу.</p></div>
+        <button class="btn btn-ghost" type="button" data-use="business" data-use-features="forms,seo">Собрать похожий</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <h2 id="process-title">Как идёт работа</h2>
+    <ol>
+      <li><h3>Расчёт</h3><p>Вы собираете сайт в калькуляторе и отправляете заявку с готовой суммой.</p></li>
+      <li><h3>Разговор</h3><p>Уточняем задачу, материалы и срок. Стоимость фиксируем в долларах.</p></li>
+      <li><h3>Макет</h3><p>Показываю дизайн главного экрана. Правим, пока он не станет вашим.</p></li>
+      <li><h3>Запуск</h3><p>Собираю сайт, проверяю на телефонах и компьютерах, публикую.</p></li>
+    </ol>
+  </section>
+
+  <section class="final" aria-labelledby="final-title">
+    <h2 id="final-title">Ваш сайт уже посчитан</h2>
+    <p data-final></p>
+    <button class="btn btn-solid" type="button" data-order>Заказать за эту стоимость</button>
+  </section>
+</main>
+
+<footer>
+  <span>RYOTA.DEV</span>
+  <span data-contacts></span>
+  <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+</footer>
+
+<dialog class="order" aria-labelledby="order-title">
+  <button class="close" type="button" data-close aria-label="Закрыть">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <form data-form>
+    <h2 id="order-title">Заявка на сайт</h2>
+    <div class="order-sum">
+      <strong data-order-price></strong>
+      <span data-order-usd></span>
+      <ul data-order-list></ul>
+    </div>
+    <label>Как к вам обращаться<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Телефон, почта или Telegram<input name="contact" required maxlength="120"></label>
+    <label>О проекте (необязательно)<textarea name="comment" rows="3" maxlength="2000"></textarea></label>
+    <p class="form-error" data-form-error role="alert"></p>
+    <button class="btn btn-dark btn-wide" type="submit">Отправить заявку</button>
+  </form>
+  <div class="done" data-done hidden>
+    <h2 tabindex="-1" data-done-title></h2>
+    <p data-done-text></p>
+    <pre data-done-copy></pre>
+    <a class="tg-link" data-tg target="_blank" rel="noopener" hidden>Открыть чат в Telegram</a>
+    <button class="btn btn-dark btn-wide" type="button" data-copy>Скопировать заявку</button>
+  </div>
+</dialog>
+
+<template id="model-template">
+  <div class="model" aria-hidden="true">
+    <div class="rig">
+      <i class="page"></i><i class="page"></i><i class="page"></i>
+      <div class="screen">
+        <div class="bar"><b></b><b></b><b></b></div>
+        <div class="lay lay-landing"><u class="h1"></u><u class="h2"></u><u class="cta"></u><u class="disc"></u></div>
+        <div class="lay lay-business"><u class="side"></u><u class="h1"></u><u class="h2"></u><u class="card"></u><u class="card"></u><u class="card"></u></div>
+        <div class="lay lay-store"><u></u><u></u><u></u><u></u><u></u><u></u></div>
+        <div class="lay lay-premium"><u class="wave"></u><u class="wave"></u><u class="wave"></u><u class="h1"></u></div>
+        <span class="glint"></span>
+      </div>
+      <div class="part part-lang"><span>UA</span><span>EN</span><span>RU</span></div>
+      <div class="part part-seo"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2"/></svg><u></u></div>
+      <div class="part part-form"><u></u><u></u><u class="cta"></u></div>
+      <div class="part part-phone"><u class="disc"></u><u></u><u></u><u class="cta"></u></div>
+      <div class="part part-orb"></div>
+    </div>
+  </div>
+</template>
+
+<noscript><p class="noscript">Для калькулятора нужен JavaScript. Лендинг стоит от $150.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/magnetic-button.js"></script>
+<script src="js/rates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
