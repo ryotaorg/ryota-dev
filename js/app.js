@@ -164,6 +164,7 @@
     $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", T(el.dataset.i18nAria)));
     $$("[data-cfg]").forEach(el => { el.textContent = cfgText(el.dataset.cfg); });
     $$("[data-cfg-aria]").forEach(el => el.setAttribute("aria-label", cfgText(el.dataset.cfgAria)));
+    $$("a[data-site]").forEach(a => { a.href = `${a.dataset.site}?lang=${LANGS[state.lang].label.toLowerCase()}`; });
     $('meta[name="description"]').content = T("description");
     $("[data-lang-current]").textContent = LANGS[state.lang].label;
     toggle.setAttribute("aria-label", `${LANGS[state.lang].label}, ${T("language")}: ${LANGS[state.lang].name}`);
