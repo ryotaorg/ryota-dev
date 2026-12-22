@@ -1,41 +1,45 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RYOTA.DEV — разработка сайтов</title>
-<meta name="description" content="Портфолио RYOTA.DEV. Соберите сайт в калькуляторе и сразу узнайте стоимость.">
+<title data-i18n="title">RYOTA.DEV — website development</title>
+<meta name="description" content="RYOTA.DEV portfolio. Build your website in the calculator and see the price right away.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M10 24V8h7a5 5 0 0 1 0 10h-7m7 0 5 6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav">
   <a class="logo" href="#main">RYOTA.DEV</a>
-  <nav aria-label="Основная навигация">
-    <a href="#main">Стоимость</a>
-    <a href="#works">Работы</a>
-    <a href="#process">Процесс</a>
+  <nav aria-label="Main navigation" data-i18n-aria="nav">
+    <a href="#main" data-i18n="nav.price">Pricing</a>
+    <a href="#works" data-i18n="works">Work</a>
+    <a href="#process" data-i18n="nav.process">Process</a>
   </nav>
-  <button class="btn btn-ghost btn-small" type="button" data-order>Заказать</button>
+  <div class="lang" data-lang-menu>
+    <button class="lang-toggle" type="button" aria-expanded="false" aria-controls="lang-list"><span data-lang-current>EN</span></button>
+    <div class="lang-list" id="lang-list" data-lang-list></div>
+  </div>
+  <button class="btn btn-ghost btn-small" type="button" data-order data-i18n="order">Order</button>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Сколько стоит ваш будущий сайт?</h1>
+      <h1 id="hero-title" data-i18n="hero">How much will your website cost?</h1>
 
       <div class="price-box">
         <div class="price" data-price aria-hidden="true"></div>
         <p class="sr-only" data-price-live aria-live="polite"></p>
         <div class="price-meta">
           <label class="currency">
-            <span class="sr-only">Валюта</span>
+            <span class="sr-only" data-i18n="currency">Currency</span>
             <select data-currency></select>
           </label>
           <span class="approx" data-approx></span>
@@ -43,11 +47,11 @@
       </div>
 
       <fieldset class="types" data-types="hero">
-        <legend>Выберите тип сайта</legend>
+        <legend data-i18n="chooseType">Choose a website type</legend>
       </fieldset>
 
       <div class="hero-actions">
-        <button class="btn btn-solid" type="button" data-open-calc aria-expanded="false" aria-controls="calc">Рассчитать мой сайт</button>
+        <button class="btn btn-solid" type="button" data-open-calc aria-expanded="false" aria-controls="calc" data-i18n="open">Calculate my website</button>
       </div>
       <p class="rate" data-rate></p>
     </div>
@@ -59,21 +63,21 @@
     <div class="calc-clip">
       <div class="calc-inner">
         <div class="calc-options">
-          <h2 id="calc-title" tabindex="-1">Соберите свой сайт</h2>
-          <fieldset class="rows" data-types="calc"><legend>Тип сайта</legend></fieldset>
-          <fieldset class="rows" data-features><legend>Дополнительные возможности</legend></fieldset>
+          <h2 id="calc-title" tabindex="-1" data-i18n="calc">Build your website</h2>
+          <fieldset class="rows" data-types="calc"><legend data-i18n="type">Website type</legend></fieldset>
+          <fieldset class="rows" data-features><legend data-i18n="features">Extra features</legend></fieldset>
         </div>
-        <aside class="summary" aria-label="Ваш расчёт">
+        <aside class="summary" aria-label="Your estimate" data-i18n-aria="yourCalc">
           <div class="stage stage-small" data-model></div>
           <div class="price" data-price aria-hidden="true"></div>
           <div class="price-meta">
             <label class="currency">
-              <span class="sr-only">Валюта</span>
+              <span class="sr-only" data-i18n="currency">Currency</span>
               <select data-currency></select>
             </label>
             <span class="approx" data-approx></span>
           </div>
-          <button class="btn btn-solid btn-wide" type="button" data-order>Заказать за эту стоимость</button>
+          <button class="btn btn-solid btn-wide" type="button" data-order data-i18n="orderPrice">Order at this price</button>
           <p class="rate" data-rate></p>
           <ul class="bill" data-bill></ul>
         </aside>
@@ -83,13 +87,13 @@
 
   <section class="works" id="works" aria-labelledby="works-title">
     <div class="section-head">
-      <h2 id="works-title">Работы</h2>
-      <p>Концепт-проекты для трёх форматов сайта. Любой можно взять за основу и сразу посчитать.</p>
+      <h2 id="works-title" data-i18n="works">Work</h2>
+      <p data-i18n="worksText">Concept projects for three website formats. Use any of them as a starting point and get the price right away.</p>
     </div>
 
     <article class="work work-wide">
       <div class="art">
-        <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Концепт лендинга чайного дома: луна над слоистыми горами">
+        <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tea house landing page concept: a moon over layered mountains" data-i18n-aria="tea.alt">
           <defs>
             <linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0c3b36"/><stop offset="1" stop-color="#e2a05b"/></linearGradient>
             <linearGradient id="t2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#23665a"/><stop offset="1" stop-color="#b98a55"/></linearGradient>
@@ -101,21 +105,21 @@
           <path d="M0 480 190 400 380 470 560 385 740 490 910 410 1200 500V600H0Z" fill="url(#t3)"/>
           <path d="M0 545 260 480 520 540 800 485 1200 560V600H0Z" fill="#072a27"/>
           <g font-family="Onest, sans-serif" fill="#fff4df">
-            <text x="80" y="82" font-size="22" font-weight="600">Тихий лист</text>
-            <text x="80" y="200" font-size="74" font-weight="500" letter-spacing="-2">Чай, который</text>
-            <text x="80" y="278" font-size="74" font-weight="500" letter-spacing="-2">не торопит</text>
+            <text x="80" y="82" font-size="22" font-weight="600" data-i18n="tea">Quiet Leaf</text>
+            <text x="80" y="200" font-size="74" font-weight="500" letter-spacing="-2" data-i18n="tea.1">Tea that takes</text>
+            <text x="80" y="278" font-size="74" font-weight="500" letter-spacing="-2" data-i18n="tea.2">its time</text>
           </g>
         </svg>
       </div>
       <div class="work-info">
-        <div><h3>Тихий лист</h3><p>Лендинг чайного дома. Один экран, одно действие, спокойный ритм.</p></div>
-        <button class="btn btn-ghost" type="button" data-use="landing" data-use-features="animations">Собрать похожий</button>
+        <div><h3 data-i18n="tea">Quiet Leaf</h3><p data-i18n="tea.text">Tea house landing page. One screen, one action, a calm rhythm.</p></div>
+        <button class="btn btn-ghost" type="button" data-use="landing" data-use-features="animations" data-i18n="similar">Build a similar one</button>
       </div>
     </article>
 
     <article class="work">
       <div class="art">
-        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Концепт магазина керамики: три вазы на полке">
+        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ceramics store concept: three vases on a shelf" data-i18n-aria="clay.alt">
           <defs>
             <linearGradient id="v1"><stop stop-color="#7d2f1c"/><stop offset=".45" stop-color="#e2714a"/><stop offset="1" stop-color="#8b361f"/></linearGradient>
             <linearGradient id="v2"><stop stop-color="#c8b9a2"/><stop offset=".4" stop-color="#fffaf0"/><stop offset="1" stop-color="#b7a68d"/></linearGradient>
@@ -127,50 +131,50 @@
           <path d="M325 130h50c-6 90 38 110 38 200 0 62-20 100-38 100h-50c-18 0-38-38-38-100 0-90 44-110 38-200Z" fill="url(#v2)"/>
           <path d="M482 268h100c4 26 46 46 46 92 0 44-34 70-54 70h-84c-20 0-54-26-54-70 0-46 42-66 46-92Z" fill="url(#v3)"/>
           <g font-family="Onest, sans-serif" fill="#3a1a10">
-            <text x="44" y="64" font-size="26" font-weight="600">Глина 12</text>
-            <text x="656" y="64" font-size="20" text-anchor="end">Корзина</text>
+            <text x="44" y="64" font-size="26" font-weight="600" data-i18n="clay">Clay 12</text>
+            <text x="656" y="64" font-size="20" text-anchor="end" data-i18n="clay.cart">Cart</text>
           </g>
-          <g font-family="Onest, sans-serif" fill="#fff3ea" font-size="20" text-anchor="middle"><text x="180" y="486">Терра</text><text x="350" y="486">Молоко</text><text x="532" y="486">Индиго</text></g>
+          <g font-family="Onest, sans-serif" fill="#fff3ea" font-size="20" text-anchor="middle"><text x="180" y="486" data-i18n="clay.1">Terra</text><text x="350" y="486" data-i18n="clay.2">Milk</text><text x="532" y="486" data-i18n="clay.3">Indigo</text></g>
         </svg>
       </div>
       <div class="work-info">
-        <div><h3>Глина 12</h3><p>Магазин керамики. Товар крупно, интерфейс в стороне.</p></div>
-        <button class="btn btn-ghost" type="button" data-use="store" data-use-features="mobile">Собрать похожий</button>
+        <div><h3 data-i18n="clay">Clay 12</h3><p data-i18n="clay.text">Ceramics store. The product up close, the interface out of the way.</p></div>
+        <button class="btn btn-ghost" type="button" data-use="store" data-use-features="mobile" data-i18n="similar">Build a similar one</button>
       </div>
     </article>
 
     <article class="work">
       <div class="art">
-        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Концепт сайта архитектурного бюро: здание из бетонных объёмов">
+        <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Architecture studio website concept: a building made of concrete volumes" data-i18n-aria="volume.alt">
           <rect width="700" height="560" fill="#3f6fd8"/>
           <path d="M0 470H700V560H0Z" fill="#23408a"/>
           <path d="M120 470V250l170-50v270Z" fill="#f2efe8"/><path d="M290 200l90 40v230h-90Z" fill="#a9a59b"/>
           <path d="M330 470V120l180-50v400Z" fill="#fffdf8"/><path d="M510 70l95 45v355h-95Z" fill="#b8b3a7"/>
           <g fill="#23408a"><path d="M150 285l110-32v34l-110 30ZM150 345l110-28v34l-110 26ZM150 405l110-22v34l-110 20Z"/><path d="M362 152l116-33v44l-116 32ZM362 230l116-30v44l-116 29ZM362 308l116-26v44l-116 25ZM362 386l116-21v44l-116 20Z"/></g>
-          <g font-family="Onest, sans-serif" fill="#fff"><text x="44" y="64" font-size="26" font-weight="600">Объём</text><text x="44" y="112" font-size="20">Архитектурное бюро</text></g>
+          <g font-family="Onest, sans-serif" fill="#fff"><text x="44" y="64" font-size="26" font-weight="600" data-i18n="volume">Volume</text><text x="44" y="112" font-size="20" data-i18n="volume.sub">Architecture studio</text></g>
         </svg>
       </div>
       <div class="work-info">
-        <div><h3>Объём</h3><p>Сайт архитектурного бюро. Проекты, команда и заявка на встречу.</p></div>
-        <button class="btn btn-ghost" type="button" data-use="business" data-use-features="forms,seo">Собрать похожий</button>
+        <div><h3 data-i18n="volume">Volume</h3><p data-i18n="volume.text">Architecture studio website. Projects, team and meeting requests.</p></div>
+        <button class="btn btn-ghost" type="button" data-use="business" data-use-features="forms,seo" data-i18n="similar">Build a similar one</button>
       </div>
     </article>
   </section>
 
   <section class="process" id="process" aria-labelledby="process-title">
-    <h2 id="process-title">Как идёт работа</h2>
+    <h2 id="process-title" data-i18n="process">How it works</h2>
     <ol>
-      <li><h3>Расчёт</h3><p>Вы собираете сайт в калькуляторе и отправляете заявку с готовой суммой.</p></li>
-      <li><h3>Разговор</h3><p>Уточняем задачу, материалы и срок. Стоимость фиксируем в долларах.</p></li>
-      <li><h3>Макет</h3><p>Показываю дизайн главного экрана. Правим, пока он не станет вашим.</p></li>
-      <li><h3>Запуск</h3><p>Собираю сайт, проверяю на телефонах и компьютерах, публикую.</p></li>
+      <li><h3 data-i18n="p1">Estimate</h3><p data-i18n="p1.text">You build your website in the calculator and send a request with the price already in it.</p></li>
+      <li><h3 data-i18n="p2">Conversation</h3><p data-i18n="p2.text">We agree on the goal, materials and timing. The price is fixed in US dollars.</p></li>
+      <li><h3 data-i18n="p3">Design</h3><p data-i18n="p3.text">I show you the main screen design. We refine it until it feels like yours.</p></li>
+      <li><h3 data-i18n="p4">Launch</h3><p data-i18n="p4.text">I build the website, test it on phones and computers, and publish it.</p></li>
     </ol>
   </section>
 
   <section class="final" aria-labelledby="final-title">
-    <h2 id="final-title">Ваш сайт уже посчитан</h2>
+    <h2 id="final-title" data-i18n="final">Your website already has a price</h2>
     <p data-final></p>
-    <button class="btn btn-solid" type="button" data-order>Заказать за эту стоимость</button>
+    <button class="btn btn-solid" type="button" data-order data-i18n="orderPrice">Order at this price</button>
   </section>
 </main>
 
@@ -181,28 +185,28 @@
 </footer>
 
 <dialog class="order" aria-labelledby="order-title">
-  <button class="close" type="button" data-close aria-label="Закрыть">
+  <button class="close" type="button" data-close aria-label="Close" data-i18n-aria="close">
     <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <form data-form>
-    <h2 id="order-title">Заявка на сайт</h2>
+    <h2 id="order-title" data-i18n="form">Website request</h2>
     <div class="order-sum">
       <strong data-order-price></strong>
       <span data-order-usd></span>
       <ul data-order-list></ul>
     </div>
-    <label>Как к вам обращаться<input name="name" autocomplete="name" required maxlength="80"></label>
-    <label>Телефон, почта или Telegram<input name="contact" required maxlength="120"></label>
-    <label>О проекте (необязательно)<textarea name="comment" rows="3" maxlength="2000"></textarea></label>
+    <label><span data-i18n="form.name">Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+    <label><span data-i18n="form.contact">Phone, email or Telegram</span><input name="contact" required maxlength="120"></label>
+    <label><span data-i18n="form.comment">About the project (optional)</span><textarea name="comment" rows="3" maxlength="2000"></textarea></label>
     <p class="form-error" data-form-error role="alert"></p>
-    <button class="btn btn-dark btn-wide" type="submit">Отправить заявку</button>
+    <button class="btn btn-dark btn-wide" type="submit" data-i18n="form.send">Send request</button>
   </form>
   <div class="done" data-done hidden>
     <h2 tabindex="-1" data-done-title></h2>
     <p data-done-text></p>
     <pre data-done-copy></pre>
-    <a class="tg-link" data-tg target="_blank" rel="noopener" hidden>Открыть чат в Telegram</a>
-    <button class="btn btn-dark btn-wide" type="button" data-copy>Скопировать заявку</button>
+    <a class="tg-link" data-tg target="_blank" rel="noopener" hidden data-i18n="tg">Open the Telegram chat</a>
+    <button class="btn btn-dark btn-wide" type="button" data-copy data-i18n="copy">Copy request</button>
   </div>
 </dialog>
 
@@ -227,10 +231,11 @@
   </div>
 </template>
 
-<noscript><p class="noscript">Для калькулятора нужен JavaScript. Лендинг стоит от $150.</p></noscript>
-<script src="js/config.js"></script>
-<script src="js/magnetic-button.js"></script>
-<script src="js/rates.js"></script>
-<script src="js/app.js"></script>
+<noscript><p class="noscript" data-i18n="noscript">The calculator needs JavaScript. A landing page starts at $150.</p></noscript>
+<script src="js/config.js?v=2"></script>
+<script src="js/i18n.js?v=2"></script>
+<script src="js/magnetic-button.js?v=2"></script>
+<script src="js/rates.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
