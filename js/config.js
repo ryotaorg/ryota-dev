@@ -1,21 +1,39 @@
 // Всё, что меняется без программирования. Цены — только в USD.
 window.RYOTA = {
+  // en — английский, uk — украинский, ru — русский.
   types: [
-    { id: "landing",  name: "Landing Page",     price: 150,  note: "Одна страница, одно предложение" },
-    { id: "business", name: "Business Website", price: 300,  note: "Компания, услуги, контакты" },
-    { id: "store",    name: "Online Store",     price: 600,  note: "Каталог, корзина, оформление заказа" },
-    { id: "premium",  name: "Premium Website",  price: 1000, note: "Индивидуальный дизайн каждого экрана" }
+    { id: "landing", name: "Landing Page", price: 150,
+      note: { en: "One page, one offer", uk: "Одна сторінка, одна пропозиція", ru: "Одна страница, одно предложение" } },
+    { id: "business", name: "Business Website", price: 300,
+      note: { en: "Company, services, contacts", uk: "Компанія, послуги, контакти", ru: "Компания, услуги, контакты" } },
+    { id: "store", name: "Online Store", price: 600,
+      note: { en: "Catalog, cart, checkout", uk: "Каталог, кошик, оформлення замовлення", ru: "Каталог, корзина, оформление заказа" } },
+    { id: "premium", name: "Premium Website", price: 1000,
+      note: { en: "Custom design for every screen", uk: "Індивідуальний дизайн кожного екрана", ru: "Индивидуальный дизайн каждого экрана" } }
   ],
   features: [
-    { id: "animations", name: "Анимации",               price: 50,  note: "Плавные появления и переходы" },
-    { id: "elements3d", name: "3D-элементы",            price: 150, note: "Объёмные объекты на странице" },
-    { id: "mobile",     name: "Мобильная адаптация",    price: 40,  note: "Отдельная раскладка для телефона" },
-    { id: "pages",      name: "Дополнительные страницы", price: 30, note: "Цена за каждую страницу", max: 20 },
-    { id: "multilang",  name: "Мультиязычность",        price: 80,  note: "Переключение языков на сайте" },
-    { id: "forms",      name: "Формы заявок",           price: 30,  note: "Заявки приходят вам сразу" },
-    { id: "seo",        name: "SEO-оптимизация",        price: 60,  note: "Подготовка сайта к поиску" }
+    { id: "animations", price: 50,
+      name: { en: "Animations", uk: "Анімації", ru: "Анимации" },
+      note: { en: "Smooth reveals and transitions", uk: "Плавні появи та переходи", ru: "Плавные появления и переходы" } },
+    { id: "elements3d", price: 150,
+      name: { en: "3D elements", uk: "3D-елементи", ru: "3D-элементы" },
+      note: { en: "Three-dimensional objects on the page", uk: "Об’ємні об’єкти на сторінці", ru: "Объёмные объекты на странице" } },
+    { id: "mobile", price: 40,
+      name: { en: "Mobile layout", uk: "Мобільна адаптація", ru: "Мобильная адаптация" },
+      note: { en: "A separate layout for phones", uk: "Окреме компонування для телефона", ru: "Отдельная раскладка для телефона" } },
+    { id: "pages", price: 30, max: 20,
+      name: { en: "Extra pages", uk: "Додаткові сторінки", ru: "Дополнительные страницы" },
+      note: { en: "Price per page", uk: "Ціна за кожну сторінку", ru: "Цена за каждую страницу" } },
+    { id: "multilang", price: 80,
+      name: { en: "Multiple languages", uk: "Багатомовність", ru: "Мультиязычность" },
+      note: { en: "Language switcher on the website", uk: "Перемикання мов на сайті", ru: "Переключение языков на сайте" } },
+    { id: "forms", price: 30,
+      name: { en: "Request forms", uk: "Форми заявок", ru: "Формы заявок" },
+      note: { en: "Requests reach you right away", uk: "Заявки надходять вам одразу", ru: "Заявки приходят вам сразу" } },
+    { id: "seo", price: 60,
+      name: { en: "SEO", uk: "SEO-оптимізація", ru: "SEO-оптимизация" },
+      note: { en: "Prepares the website for search engines", uk: "Підготовка сайту до пошуку", ru: "Подготовка сайта к поиску" } }
   ],
-
   // Ваш ник в Telegram без @. Клиенту откроется чат с вами с готовым текстом заявки.
   telegram: "iryots",
 

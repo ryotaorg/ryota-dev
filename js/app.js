@@ -16,13 +16,28 @@
 
   try { const c = localStorage.getItem("ryota.currency"); if (CUR[c]) state.currency = c; } catch { /* нет хранилища */ }
 
+  /* ---------- Язык: по умолчанию английский ---------- */
+  const LANGS = {
+    en: { label: "EN", name: "English", locale: "en-US" },
+    uk: { label: "UA", name: "Українська", locale: "uk-UA" },
+    ru: { label: "RU", name: "Русский", locale: "ru-RU" }
+  };
+  state.lang = "en";
+  try { const l = localStorage.getItem("ryota.lang"); if (Object.hasOwn(LANGS, l)) state.lang = l; } catch { /* нет хранилища */ }
+  // Ссылка сразу на нужном языке: ?lang=ua или ?lang=ru
+  const asked = new URLSearchParams(location.search).get("lang");
+  const linked = Object.keys(LANGS).find(l => l === asked || LANGS[l].label.toLowerCase() === asked);
+  if (linked) state.lang = linked;
+  const L = v => typeof v === "string" ? v : v[state.lang] || v.en;
+  const T = (key, x) => L(window.I18N[key]).replace("{x}", () => x);
+
   const typeOf = () => C.types.find(t => t.id === state.type);
   const pagesCfg = C.features.find(f => f.id === "pages");
   function lines() {
-    const out = [{ id: state.type, name: typeOf().name, usd: typeOf().price }];
+    const out = [{ id: state.type, name: L(typeOf().name), usd: typeOf().price }];
     for (const f of C.features) {
-      if (f.id === "pages") { if (state.pages) out.push({ id: f.id, name: `${f.name}: ${state.pages}`, usd: f.price * state.pages, count: state.pages }); }
-      else if (state.features.has(f.id)) out.push({ id: f.id, name: f.name, usd: f.price });
+      if (f.id === "pages") { if (state.pages) out.push({ id: f.id, name: `${L(f.name)}: ${state.pages}`, usd: f.price * state.pages, count: state.pages }); }
+      else if (state.features.has(f.id)) out.push({ id: f.id, name: L(f.name), usd: f.price });
     }
     return out;
   }
@@ -30,20 +45,20 @@
   const convert = (usd, cur) => Math.round(usd * fx.rates[cur] * 100) / 100;
   function format(n, cur) {
     const { sign, digits } = CUR[cur];
-    const s = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
-    return cur === "USD" ? sign + s : `${s}\u00a0${sign}`;
+    const s = new Intl.NumberFormat(LANGS[state.lang].locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+    return cur === "USD" || state.lang === "en" ? sign + s : `${s}\u00a0${sign}`;
   }
   const money = (usd, cur = state.currency) => format(convert(usd, cur), cur);
 
   /* ---------- Разметка из config.js ---------- */
   $$("[data-types]").forEach(box => {
     const name = "type-" + box.dataset.types;
-    C.types.forEach(t => {
+    C.types.forEach((t, i) => {
       const l = document.createElement("label");
-      if (box.dataset.types === "hero") l.innerHTML = `<input type="radio" name="${name}" value="${t.id}"><span>${t.name}</span>`;
+      if (box.dataset.types === "hero") l.innerHTML = `<input type="radio" name="${name}" value="${t.id}"><span data-cfg="types.${i}.name"></span>`;
       else {
         l.className = "row";
-        l.innerHTML = `<input type="radio" name="${name}" value="${t.id}"><span class="mark"></span><span class="row-text"><b>${t.name}</b><small>${t.note}</small></span><span class="row-price" data-usd="${t.price}"></span>`;
+        l.innerHTML = `<input type="radio" name="${name}" value="${t.id}"><span class="mark"></span><span class="row-text"><b data-cfg="types.${i}.name"></b><small data-cfg="types.${i}.note"></small></span><span class="row-price" data-usd="${t.price}"></span>`;
       }
       box.append(l);
     });
@@ -51,13 +66,13 @@
   });
 
   const featureBox = $("[data-features]");
-  C.features.forEach(f => {
+  C.features.forEach((f, i) => {
     const step = f.id === "pages";
     const row = document.createElement(step ? "div" : "label");
     row.className = "row" + (step ? " row-step" : "");
-    const text = `<span class="row-text"><b>${f.name}</b><small>${f.note}</small></span><span class="row-price" data-usd="${f.price}" data-plus></span>`;
+    const text = `<span class="row-text"><b data-cfg="features.${i}.name"></b><small data-cfg="features.${i}.note"></small></span><span class="row-price" data-usd="${f.price}" data-plus></span>`;
     row.innerHTML = step
-      ? text + `<span class="stepper" role="group" aria-label="${f.name}"><button type="button" data-step="-1" aria-label="Убрать страницу">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="Добавить страницу">+</button></span>`
+      ? text + `<span class="stepper" role="group" data-cfg-aria="features.${i}.name"><button type="button" data-step="-1" data-i18n-aria="page.remove">−</button><output aria-live="polite">0</output><button type="button" data-step="1" data-i18n-aria="page.add">+</button></span>`
       : `<input type="checkbox" value="${f.id}"><span class="mark"></span>` + text;
     featureBox.append(row);
   });
@@ -117,11 +132,11 @@
   function render() {
     const usd = totalUSD(), cur = state.currency, shown = money(usd);
     setPrice(convert(usd, cur));
-    setText("[data-price-live]", `Стоимость: ${shown}`);
-    setText("[data-approx]", cur === "USD" ? `Примерно: ${money(usd, "UAH")}` : `Основная стоимость: ${format(usd, "USD")} USD`);
-    setText("[data-final]", `${typeOf().name}: ${shown}` + (cur === "USD" ? "" : ` (${format(usd, "USD")} USD)`));
-    const date = new Date(fx.updated).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
-    setText("[data-rate]", fx.stale ? `Сервис курсов недоступен. Используется сохранённый курс от ${date}` : `Курс обновлён ${date}`);
+    setText("[data-price-live]", T("live", shown));
+    setText("[data-approx]", cur === "USD" ? T("approx", money(usd, "UAH")) : T("base", `${format(usd, "USD")} USD`));
+    setText("[data-final]", `${L(typeOf().name)}: ${shown}` + (cur === "USD" ? "" : ` (${format(usd, "USD")} USD)`));
+    const date = new Date(fx.updated).toLocaleDateString(LANGS[state.lang].locale, { day: "numeric", month: "long", year: "numeric" });
+    setText("[data-rate]", T(fx.stale ? "rate.stale" : "rate", date));
 
     $$("[data-types] input").forEach(i => { i.checked = i.value === state.type; });
     $$("input", featureBox).forEach(i => { i.checked = state.features.has(i.value); });
@@ -138,6 +153,40 @@
       C.features.forEach(f => m.classList.toggle("has-" + f.id, state.features.has(f.id)));
     });
   }
+
+  /* ---------- Переключатель языка ---------- */
+  const menu = $("[data-lang-menu]"), toggle = $(".lang-toggle"), list = $("[data-lang-list]");
+  const cfgText = path => L(path.split(".").reduce((o, k) => o[k], C));
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    // У магнитных кнопок текст лежит во внутреннем слое, фон трогать нельзя.
+    $$("[data-i18n]").forEach(el => { (el.querySelector(":scope > .btn-label") || el).textContent = T(el.dataset.i18n); });
+    $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", T(el.dataset.i18nAria)));
+    $$("[data-cfg]").forEach(el => { el.textContent = cfgText(el.dataset.cfg); });
+    $$("[data-cfg-aria]").forEach(el => el.setAttribute("aria-label", cfgText(el.dataset.cfgAria)));
+    $('meta[name="description"]').content = T("description");
+    $("[data-lang-current]").textContent = LANGS[state.lang].label;
+    toggle.setAttribute("aria-label", `${LANGS[state.lang].label}, ${T("language")}: ${LANGS[state.lang].name}`);
+    list.replaceChildren(...Object.keys(LANGS).filter(l => l !== state.lang).map(l => {
+      const b = document.createElement("button");
+      b.type = "button"; b.lang = l; b.textContent = LANGS[l].label;
+      b.setAttribute("aria-label", `${LANGS[l].label}, ${LANGS[l].name}`);
+      b.addEventListener("click", () => {
+        state.lang = l;
+        try { localStorage.setItem("ryota.lang", l); } catch { /* нет хранилища */ }
+        // Иначе старый ?lang= вернёт прежний язык после обновления страницы.
+        const url = new URL(location.href);
+        if (url.searchParams.has("lang")) { url.searchParams.delete("lang"); history.replaceState(null, "", url); }
+        applyLang(); render(); openMenu(false); toggle.focus();
+      });
+      return b;
+    }));
+  }
+  function openMenu(on) { menu.classList.toggle("open", on); toggle.setAttribute("aria-expanded", on); }
+  toggle.addEventListener("click", () => openMenu(!menu.classList.contains("open")));
+  document.addEventListener("pointerdown", e => { if (!menu.contains(e.target)) openMenu(false); });
+  menu.addEventListener("focusout", e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) openMenu(false); });
+  menu.addEventListener("keydown", e => { if (e.key === "Escape") { openMenu(false); toggle.focus(); } });
 
   /* ---------- Подробный калькулятор ---------- */
   const calc = $("#calc"), opener = $("[data-open-calc]");
@@ -171,7 +220,8 @@
   function snapshot() {
     const usd = totalUSD();
     return {
-      siteType: { id: state.type, name: typeOf().name },
+      language: LANGS[state.lang].label,
+      siteType: { id: state.type, name: L(typeOf().name) },
       features: lines().slice(1).map(({ id, name, usd, count }) => ({ id, name, priceUSD: usd, ...(count ? { count } : {}) })),
       totalUSD: usd,
       currency: state.currency,
@@ -196,13 +246,13 @@
   });
 
   const asText = o => [
-    "Заявка RYOTA.DEV",
-    `Тип сайта: ${o.siteType.name}`,
-    `Дополнительно: ${o.features.map(f => f.name).join(", ") || "нет"}`,
-    `Стоимость: ${format(o.totalUSD, "USD")} USD`,
-    ...(o.currency === "USD" ? [] : [`В валюте ${o.currency}: ${o.displayedText}`]),
-    `Имя: ${o.name}`, `Контакт: ${o.contact}`,
-    ...(o.comment ? [`О проекте: ${o.comment}`] : [])
+    T("msg.title"),
+    T("msg.type", o.siteType.name),
+    T("msg.features", o.features.map(f => f.name).join(", ") || T("msg.none")),
+    T("live", `${format(o.totalUSD, "USD")} USD`),
+    ...(o.currency === "USD" ? [] : [T("msg.shown", `${o.displayedText} (${o.currency})`)]),
+    T("msg.name", o.name), T("msg.contact", o.contact),
+    ...(o.comment ? [T("msg.comment", o.comment)] : [])
   ].join("\n");
 
   const tgName = () => String(C.telegram || "").trim().replace(/^(https?:\/\/)?t\.me\//, "").replace(/^@/, "");
@@ -213,17 +263,17 @@
     $("[data-tg]").hidden = !chat;
     if (chat) $("[data-tg]").href = tgLink(payload);
     form.hidden = true; done.hidden = false;
-    $("[data-done-title]").textContent = sent ? "Заявка отправлена" : chat ? "Остался один шаг" : "Заявка готова";
-    $("[data-done-text]").textContent = sent ? "Ответ придёт на указанный контакт. Копия заявки ниже." : chat ? "Открылся чат в Telegram с готовым текстом. Нажмите там «Отправить». Если чат не открылся, используйте ссылку ниже." : "Автоматическая отправка пока не подключена. Скопируйте текст и пришлите его в сообщении.";
+    $("[data-done-title]").textContent = T(sent ? "done.sent" : chat ? "done.chat" : "done.ready");
+    $("[data-done-text]").textContent = T(sent ? "done.sentText" : chat ? "done.chatText" : "done.readyText");
     $("[data-done-copy]").textContent = asText(payload);
-    $("[data-copy] .btn-label").textContent = "Скопировать заявку";
+    $("[data-copy] .btn-label").textContent = T("copy");
     $("[data-done-title]").focus();
   }
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(form));
     const payload = { ...order, name: f.name.trim(), contact: f.contact.trim(), comment: f.comment.trim() };
-    if (!payload.name || !payload.contact) { error.textContent = "Укажите имя и контакт для ответа."; return; }
+    if (!payload.name || !payload.contact) { error.textContent = T("form.required"); return; }
     error.textContent = "";
     if (!C.orderEndpoint) { if (tgName()) window.open(tgLink(payload), "_blank", "noopener"); finish(false, payload); return; }
     const btn = $("[type=submit]", form);
@@ -235,15 +285,16 @@
       finish(true, payload);
     } catch (err) {
       console.error(err);
-      error.textContent = "Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.";
+      error.textContent = T("form.failed");
     } finally { btn.disabled = false; }
   });
   $("[data-copy]").addEventListener("click", async () => {
     const pre = $("[data-done-copy]"), label = $("[data-copy] .btn-label");
-    try { await navigator.clipboard.writeText(pre.textContent); label.textContent = "Скопировано"; }
-    catch { getSelection().selectAllChildren(pre); label.textContent = "Текст выделен, скопируйте его"; }
+    try { await navigator.clipboard.writeText(pre.textContent); label.textContent = T("copied"); }
+    catch { getSelection().selectAllChildren(pre); label.textContent = T("selected"); }
   });
 
+  applyLang();
   render();
   window.Rates.load().then(d => { fx = d; render(); });
 })();
