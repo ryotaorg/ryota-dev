@@ -184,6 +184,7 @@ input:checked + .mark { background: var(--silver); border-color: transparent; }
 input:checked + .mark::after { transform: translateY(-1px) rotate(45deg) scale(1); }
 input:focus-visible + .mark { outline: 2px solid #fff; outline-offset: 3px; }
 .row:hover .mark { border-color: #fff; }
+.row:has(input:disabled) { cursor: default; }
 .row-step { cursor: default; }
 .stepper { display: flex; align-items: center; gap: 4px; }
 .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #232327; color: #fff; font-family: inherit; font-weight: 400; font-size: 22px; line-height: 1; cursor: pointer; touch-action: manipulation; }
