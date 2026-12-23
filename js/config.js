@@ -8,8 +8,9 @@ window.RYOTA = {
       note: { en: "Company, services, contacts", uk: "Компанія, послуги, контакти", ru: "Компания, услуги, контакты" } },
     { id: "store", name: "Online Store", price: 600,
       note: { en: "Catalog, cart, checkout", uk: "Каталог, кошик, оформлення замовлення", ru: "Каталог, корзина, оформление заказа" } },
-    { id: "premium", name: "Premium Website", price: 1000,
-      note: { en: "Custom design for every screen", uk: "Індивідуальний дизайн кожного екрана", ru: "Индивидуальный дизайн каждого экрана" } }
+    // includes — что уже входит в цену этого типа сайта
+    { id: "premium", name: "Premium Website", price: 1000, includes: ["animations", "elements3d"],
+      note: { en: "Custom design, 3D and animations included", uk: "Індивідуальний дизайн, 3D й анімації включено", ru: "Индивидуальный дизайн, 3D и анимации включены" } }
   ],
   features: [
     { id: "animations", price: 50,

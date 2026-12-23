@@ -32,11 +32,13 @@
   const T = (key, x) => L(window.I18N[key]).replace("{x}", () => x);
 
   const typeOf = () => C.types.find(t => t.id === state.type);
+  const included = id => (typeOf().includes || []).includes(id);
   const pagesCfg = C.features.find(f => f.id === "pages");
   function lines() {
     const out = [{ id: state.type, name: L(typeOf().name), usd: typeOf().price }];
     for (const f of C.features) {
       if (f.id === "pages") { if (state.pages) out.push({ id: f.id, name: `${L(f.name)}: ${state.pages}`, usd: f.price * state.pages, count: state.pages }); }
+      else if (included(f.id)) out.push({ id: f.id, name: L(f.name), usd: 0, included: true });
       else if (state.features.has(f.id)) out.push({ id: f.id, name: L(f.name), usd: f.price });
     }
     return out;
@@ -139,18 +141,19 @@
     setText("[data-rate]", T(fx.stale ? "rate.stale" : "rate", date));
 
     $$("[data-types] input").forEach(i => { i.checked = i.value === state.type; });
-    $$("input", featureBox).forEach(i => { i.checked = state.features.has(i.value); });
+    $$("input", featureBox).forEach(i => { i.disabled = included(i.value); i.checked = i.disabled || state.features.has(i.value); });
     $$("[data-currency]").forEach(s => { s.value = cur; });
     $$("[data-usd]").forEach(el => { el.textContent = ("plus" in el.dataset ? "+" : "") + money(Number(el.dataset.usd)); });
+    $$("input:disabled", featureBox).forEach(i => { $(".row-price", i.closest(".row")).textContent = T("included"); });
     $("output", featureBox).textContent = state.pages;
     $('[data-step="-1"]').disabled = state.pages === 0;
     $('[data-step="1"]').disabled = state.pages === pagesCfg.max;
 
-    $("[data-bill]").innerHTML = lines().map(l => `<li><span>${l.name}</span><span>${money(l.usd)}</span></li>`).join("");
+    $("[data-bill]").innerHTML = lines().map(l => `<li><span>${l.name}</span><span>${l.included ? T("included") : money(l.usd)}</span></li>`).join("");
     $$(".model").forEach(m => {
       m.dataset.type = state.type;
       m.dataset.pages = Math.min(3, state.pages);
-      C.features.forEach(f => m.classList.toggle("has-" + f.id, state.features.has(f.id)));
+      C.features.forEach(f => m.classList.toggle("has-" + f.id, included(f.id) || state.features.has(f.id)));
     });
   }
 
@@ -202,7 +205,7 @@
   opener.addEventListener("click", openCalc);
   $$("[data-use]").forEach(b => b.addEventListener("click", () => {
     state.type = b.dataset.use;
-    state.features = new Set(b.dataset.useFeatures.split(","));
+    state.features = new Set((b.dataset.useFeatures || "").split(",").filter(Boolean));
     state.pages = 0;
     render();
     openCalc();
@@ -223,7 +226,7 @@
     return {
       language: LANGS[state.lang].label,
       siteType: { id: state.type, name: L(typeOf().name) },
-      features: lines().slice(1).map(({ id, name, usd, count }) => ({ id, name, priceUSD: usd, ...(count ? { count } : {}) })),
+      features: lines().slice(1).map(({ id, name, usd, count, included }) => ({ id, name, priceUSD: usd, ...(count ? { count } : {}), ...(included ? { included } : {}) })),
       totalUSD: usd,
       currency: state.currency,
       displayedAmount: convert(usd, state.currency),
