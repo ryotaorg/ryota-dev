@@ -22,6 +22,7 @@ window.I18N = {
   "similar": { "en": "Build a similar one", "uk": "Зібрати схожий", "ru": "Собрать похожий" },
   "visit": { "en": "Open website", "uk": "Відкрити сайт", "ru": "Открыть сайт" },
   "halden.text": { "en": "Dive watch presentation. An interactive 3D model, a camera that follows the scroll, and a 360° view.", "uk": "Презентація дайверського годинника. Інтерактивна 3D-модель, камера рухається за прокруткою, огляд на 360°.", "ru": "Презентация дайверских часов. Интерактивная 3D-модель, камера движется за прокруткой, осмотр на 360°." },
+  "forma.text": { "en": "Presentation of five fragrances. 3D bottles that change as you scroll, free rotation and sound.", "uk": "Презентація п’яти ароматів. 3D-флакони змінюються під час прокрутки, вільне обертання і звук.", "ru": "Презентация пяти ароматов. 3D-флаконы сменяются при прокрутке, свободное вращение и звук." },
   "tea": { "en": "Quiet Leaf", "uk": "Тихий лист", "ru": "Тихий лист" },
   "tea.1": { "en": "Tea that takes", "uk": "Чай, який", "ru": "Чай, который" },
   "tea.2": { "en": "its time", "uk": "не поспішає", "ru": "не торопит" },
